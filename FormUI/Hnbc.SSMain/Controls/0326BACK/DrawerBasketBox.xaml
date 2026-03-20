@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="Hnbc.SSMain.DrawerBasketBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             Width="Auto">
+
+    <Border BorderThickness="2"  BorderBrush="#ff033060" CornerRadius="5" Padding="0"   Margin="1" >
+        <StackPanel Orientation="Vertical">
+            <Grid VerticalAlignment="Center"  Background="#ffd9ecff"   Focusable="False" Width="Auto"   x:Name="bd_container"   
+                  MouseEnter="bd_container_MouseEnter" MouseLeave="bd_container_MouseLeave" 
+                  MouseLeftButtonUp="bd_container_MouseLeftButtonUp"  Margin="0" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="55"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <Label Height="25" Name="lab_postion" Content="12(上)"  FontWeight="Bold"  Foreground="Black" ></Label>
+                    <Label Height="Auto" Name="lab_basketId"  Content="36"  FontSize="12"  FontWeight="Bold"  Foreground="Red"  HorizontalContentAlignment="Center" ></Label>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" Grid.Column="1">
+                    <!-- 1、科室 -->
+                    <Label Name="lb_drepment" FontSize="17" Content="内科血液一" Height="28" FontWeight="Bold" Margin="5 0 0 0" Padding="0" Foreground="Black"></Label>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"  Height="20">
+                        <!-- 1、需分拣数 -->
+                        <Label Name="lb_tollable" FontSize="13" Content="总数:" FontWeight="Bold" Height="20"  Foreground="Black" Margin="5 0 0 0" Padding="0"></Label>
+                        <Label Name="lb_tol" FontSize="13" Content="100" FontWeight="Bold" Height="20"  Foreground="Green" Margin="5 0 0 0" Padding="0"></Label>
+                        <!-- 1、当前数量 -->
+                        <Label Name="lb_curlable" FontSize="13" Content="已分拣:"  FontWeight="Bold" Height="20" Foreground="Black" Margin="5 0 0 0" Padding="0"></Label>
+                        <Label Name="lb_cur" FontSize="13"  Content="23" Height="20" Foreground="Blue" Margin="5 0 0 0" Padding="0"></Label>
+                        <Label Name="lb_basket" FontSize="13" Content="当前数:"  FontWeight="Bold" Height="20" Foreground="Black" Margin="5 0 0 0" Padding="0"></Label>
+                        <Label Name="lb_basketQty" FontSize="13"  Content="10" Height="20" FontWeight="Bold" Foreground="Magenta" Margin="5 0 10 0" Padding="0"></Label>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <Grid  Background="#ff033060" Margin="0"   Grid.Row="1" Height="2" >
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>
+

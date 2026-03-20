@@ -1,0 +1,738 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{286F14B9-D9FA-40A5-B85D-3199633571A2}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Hnbc.SSMain</RootNamespace>
+    <AssemblyName>Hnbc.SSMain</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>发布\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Shortcuts.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Hnbc.SSMain.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge, Version=2.2.5.0, Culture=neutral, PublicKeyToken=c1db6ff4eaa06aeb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Controls">
+      <HintPath>Dll\AForge.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video, Version=2.2.5.0, Culture=neutral, PublicKeyToken=cbfb6e07d173c401, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\AForge.Video.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.DirectShow, Version=2.2.5.0, Culture=neutral, PublicKeyToken=61ea4348d43881b7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\AForge.Video.DirectShow.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.FFMPEG, Version=2.2.5.0, Culture=neutral, PublicKeyToken=03563089b1be05dd, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\AForge.Video.FFMPEG.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.UI, Version=3.4.1.2976, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\Emgu.CV.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.World, Version=3.4.1.2976, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\Emgu.CV.World.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.SpeechLib">
+      <HintPath>..\..\Lib\Interop.SpeechLib.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="libarcsoft_face_init, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\libarcsoft_face_init.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro">
+      <HintPath>..\..\Lib\MahApps.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro.Resources">
+      <HintPath>..\..\Lib\MahApps.Metro.Resources.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Markup, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Dll\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\MahApps.Metro.1.2.4.0\lib\net40\System.Windows.Interactivity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="zkfvcsharp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\zkfvcsharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Common\DbHelperWebServer.cs" />
+    <Compile Include="Common\PrintSerialPort.cs" />
+    <Compile Include="Common\ConfigUtil.cs" />
+    <Compile Include="Common\Constants.cs" />
+    <Compile Include="Common\Enum.cs" />
+    <Compile Include="Common\GifAnimation.cs" />
+    <Compile Include="Common\GifImage.cs" />
+    <Compile Include="Common\MainToolUtil.cs" />
+    <Compile Include="Common\OwnerLog.cs" />
+    <Compile Include="Common\OwnerUser.cs" />
+    <Compile Include="Common\SysMemory.cs" />
+    <Compile Include="Common\SysObserverMain.cs" />
+    <Compile Include="Common\SysObserverMenu.cs" />
+    <Compile Include="Common\TSCLIB_DLL.cs" />
+    <Compile Include="Common\TSPL_SDK.cs" />
+    <Compile Include="Common\ValueConverter.cs" />
+    <Compile Include="Common\WriteBack.cs" />
+    <Compile Include="Controls\DrawerBasketBox.xaml.cs">
+      <DependentUpon>DrawerBasketBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\IDrawerControl.cs" />
+    <Compile Include="Controls\ILogin.cs" />
+    <Compile Include="Controls\LoadMsg.xaml.cs">
+      <DependentUpon>LoadMsg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\MessageForm.xaml.cs">
+      <DependentUpon>MessageForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\MsgBox.xaml.cs">
+      <DependentUpon>MsgBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\MsgFrom.xaml.cs">
+      <DependentUpon>MsgFrom.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TransferFingerForm.xaml.cs">
+      <DependentUpon>TransferFingerForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\WitnessFingerForm.xaml.cs">
+      <DependentUpon>WitnessFingerForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginFView.xaml.cs" />
+    <Compile Include="LogView.xaml.cs">
+      <DependentUpon>LogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SystemSet\BasketMaxNumSet.xaml.cs">
+      <DependentUpon>BasketMaxNumSet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TotalErp\SortingPreTotalDetail.xaml.cs">
+      <DependentUpon>SortingPreTotalDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TotalErp\UnBackDetail.xaml.cs">
+      <DependentUpon>UnBackDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\AddUser.xaml.cs">
+      <DependentUpon>AddUser.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\RegFaceForm.xaml.cs">
+      <DependentUpon>RegFaceForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\RegisterFaceForm.xaml.cs">
+      <DependentUpon>RegisterFaceForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\RoleForm.xaml.cs">
+      <DependentUpon>RoleForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WCFServer\IHNBCService.svc.cs">
+      <DependentUpon>IHNBCService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="WCFServer\IHNBCService.cs" />
+    <Compile Include="Views\PrescSort\PrescriptionSortPlugin.xaml.cs">
+      <DependentUpon>PrescriptionSortPlugin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SystemSet\ExpBasketPutForm.xaml.cs">
+      <DependentUpon>ExpBasketPutForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TotalErp\SortingPreTotalPlugin.xaml.cs">
+      <DependentUpon>SortingPreTotalPlugin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\PwdSetPlugin.xaml.cs">
+      <DependentUpon>PwdSetPlugin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualKeyboard\AutoCompleteTextBox.xaml.cs">
+      <DependentUpon>AutoCompleteTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\XiamenWeb\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Workground.xaml.cs">
+      <DependentUpon>Workground.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginView.xaml.cs">
+      <DependentUpon>LoginView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageBase\ContainerStandard.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PageBase\IPlugin.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PageBase\MessageManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PageBase\MessageOption.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\SystemSet\BasketPutForm.xaml.cs">
+      <DependentUpon>BasketPutForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SystemSet\SystemSetPlugin.xaml.cs">
+      <DependentUpon>SystemSetPlugin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\RegisterForm.xaml.cs">
+      <DependentUpon>RegisterForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserSet\UserSetPlugin.xaml.cs">
+      <DependentUpon>UserSetPlugin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualKeyboard\PopupKeyboard.xaml.cs">
+      <DependentUpon>PopupKeyboard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualKeyboard\PopupKeyboardLetter.xaml.cs">
+      <DependentUpon>PopupKeyboardLetter.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualKeyboard\TouchScreenKeyboard.cs" />
+    <Page Include="Controls\DrawerBasketBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\LoadMsg.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\MessageForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\MsgBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\MsgFrom.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\TransferFingerForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\WitnessFingerForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="LoginFView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="LogView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Control\GlassButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PrescSort\PrescriptionSortPlugin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SystemSet\BasketMaxNumSet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SystemSet\ExpBasketPutForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\TotalErp\SortingPreTotalDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TotalErp\SortingPreTotalPlugin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TotalErp\UnBackDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UserSet\AddUser.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\UserSet\PwdSetPlugin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UserSet\RegFaceForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\UserSet\RegisterFaceForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\UserSet\RoleForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="VirtualKeyboard\AutoCompleteTextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Workground.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LoginView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainView.xaml.cs">
+      <DependentUpon>MainView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Themes\BaseOlive.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\BaseTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Control\Button.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Control\DataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Control\TabItemStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\CrystalStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\base.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\Button.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\ComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\DataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\DataGridStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\DatePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\ListBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\ScrollViewerStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\ScrollViewerStyle2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\Shared.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\textbox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\crystal\ToggleButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SystemSet\BasketPutForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SystemSet\SystemSetPlugin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UserSet\RegisterForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\UserSet\UserSetPlugin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="VirtualKeyboard\PopupKeyboard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="VirtualKeyboard\PopupKeyboardLetter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\XiamenWeb\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\XiamenWeb\WebServiceHc.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Access\Hnbc.Access.BusinessServer\Hnbc.Access.BusinessServer.csproj">
+      <Project>{ec4acc3c-800f-47e3-9584-0f47207d6725}</Project>
+      <Name>Hnbc.Access.BusinessServer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Model\Hnbc.Models\Hnbc.Models.csproj">
+      <Project>{f1fab1a9-c9bd-4a69-bb97-9b57e60d72df}</Project>
+      <Name>Hnbc.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Protocol\Hnbc.Protocol.SerialCode\Hnbc.Protocol.SerialCode.csproj">
+      <Project>{42c3363a-0bd7-4df7-b8a1-29e491906b11}</Project>
+      <Name>Hnbc.Protocol.SerialCode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tool.Fpengine\Hnbc.Tools.Fpeng.csproj">
+      <Project>{a1656d63-0fdf-4904-86e6-03b057def977}</Project>
+      <Name>Hnbc.Tools.Fpeng</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Analy\Hnbc.Tools.Analy.csproj">
+      <Project>{70dd9c29-ad72-4e72-90db-ce628645a3bf}</Project>
+      <Name>Hnbc.Tools.Analy</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.FastJson\Hnbc.Tools.FastJson.csproj">
+      <Project>{207e91b1-c9f8-4913-88e1-3549ef5f3273}</Project>
+      <Name>Hnbc.Tools.FastJson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Logs\Hnbc.Tools.Logs.csproj">
+      <Project>{4709197c-8ec8-4db8-89ed-ed61444704cb}</Project>
+      <Name>Hnbc.Tools.Logs</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.SrtImgResoures\Hnbc.Tools.SrtImgResoures.csproj">
+      <Project>{a592d699-3a89-4f80-9108-a3ad7211d9b9}</Project>
+      <Name>Hnbc.Tools.SrtImgResoures</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\WPF.Controls\Xceed.Wpf.Toolkit\Xceed.Wpf.Toolkit.csproj">
+      <Project>{72e591d6-8f83-4d8c-8f67-9c325e623234}</Project>
+      <Name>Xceed.Wpf.Toolkit</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.4.5">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 4.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\btnCancel.png" />
+    <Resource Include="Resources\Img\btnClose.png" />
+    <Resource Include="Resources\Img\Care.ico" />
+    <Resource Include="Resources\Img\fingerprint.jpg" />
+    <Resource Include="Resources\Img\home.png" />
+    <Resource Include="Resources\Img\Img0.png" />
+    <Resource Include="Resources\Img\Img1.png" />
+    <Resource Include="Resources\Img\Img2.png" />
+    <Resource Include="Resources\Img\Img3.png" />
+    <Resource Include="Resources\Img\Img4.png" />
+    <Resource Include="Resources\Img\Img5.png" />
+    <Resource Include="Resources\Img\Img6.png" />
+    <Resource Include="Resources\Img\Img7.png" />
+    <Resource Include="Resources\Img\Img8.png" />
+    <Resource Include="Resources\Img\Img9.png" />
+    <Resource Include="Resources\Img\loginTile.png" />
+    <Resource Include="Resources\Img\logo.jpg" />
+    <Resource Include="Resources\Img\logoCenter.png" />
+    <Resource Include="Resources\Img\mainBackground.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Care.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\delete.png" />
+    <Resource Include="Resources\crystal\drawerset.png" />
+    <Resource Include="Resources\crystal\edit.png" />
+    <Resource Include="Resources\crystal\finger.png" />
+    <Resource Include="Resources\crystal\hospitolLogo.png" />
+    <Resource Include="Resources\crystal\kucun.png" />
+    <Resource Include="Resources\crystal\machineset.png" />
+    <Resource Include="Resources\crystal\ok.png" />
+    <Resource Include="Resources\crystal\packageset.png" />
+    <Resource Include="Resources\crystal\power.png" />
+    <Resource Include="Resources\crystal\toolbar_hover.png" />
+    <Resource Include="Resources\crystal\toolbar_pushed.png" />
+    <Resource Include="Resources\crystal\usersetting.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\add.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\info.png" />
+    <Resource Include="Resources\crystal\just.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\recyclebin.png" />
+    <Resource Include="Resources\crystal\settings.png" />
+    <Resource Include="Resources\crystal\stock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\plus.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\video.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\Img10.png" />
+    <Resource Include="Resources\Img\Img11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\crystal\addCount.png" />
+    <Resource Include="Resources\crystal\planCount.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\MainWord.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\fingerprint.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\userpwd.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\menu.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Img\loginUser.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="k.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Shortcuts.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Dll\AForge.dll" />
+    <Content Include="Dll\AForge.Video.DirectShow.dll" />
+    <Content Include="Dll\AForge.Video.dll" />
+    <Content Include="Dll\AForge.Video.FFMPEG.dll" />
+    <Content Include="Dll\ARTH_DLL.dll" />
+    <Content Include="Dll\Emgu.CV.UI.dll" />
+    <Resource Include="Dll\Emgu.CV.UI.xml" />
+    <Content Include="Dll\Emgu.CV.World.dll" />
+    <Resource Include="Dll\Emgu.CV.World.xml" />
+    <Content Include="Dll\libarcsoft_face.dll" />
+    <Content Include="Dll\libarcsoft_face_engine.dll" />
+    <Content Include="Dll\libarcsoft_face_init.dll" />
+    <Content Include="Dll\opencv_ffmpeg341.dll" />
+    <Content Include="Dll\System.Net.Http.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Dll\System.Net.Http.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Content Include="Dll\System.ServiceModel.Chaneo.dll" />
+    <Content Include="Dll\System.Windows.Interactivity.dll" />
+    <Content Include="Dll\ZAZAPIt.dll" />
+    <Content Include="WCFServer\IHNBCService.svc" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="F:\HCC\HCC\7-New分拣机\SS1000兼容下位机版本1220%28深圳儿童医院%29\SS1000兼容下位机版本1220%28深圳儿童医院%29\FormUI\WebServiceHc.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\XiamenWeb\</RelPath>
+      <UpdateFromURL>F:\HCC\HCC\7-New分拣机\SS1000兼容下位机版本1220%28深圳儿童医院%29\SS1000兼容下位机版本1220%28深圳儿童医院%29\FormUI\WebServiceHc.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>Hnbc_SSMain_XiamenWeb_WebServiceHc</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

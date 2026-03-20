@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="QueryUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryUserResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryDept">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryDeptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryDeptResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPhysic">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPhysicResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryPhysicResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProducer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProducerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryProducerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPres">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPresResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryPresResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateMachineStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateMachineStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateMachineStatusResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryMachineLabeling">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="jsonParam" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryMachineLabelingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryMachineLabelingResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="QueryUserSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryUser" />
+  </wsdl:message>
+  <wsdl:message name="QueryUserSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryDept" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryDeptResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryPhysic" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryPhysicResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryProducer" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryProducerResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryPres" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryPresResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateMachineStatus" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateMachineStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryMachineLabeling" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryMachineLabelingResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryUserHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryUserHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingHttpGetIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryUserHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryUserHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryDeptHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPhysicHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryProducerHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryPresHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMachineStatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingHttpPostIn">
+    <wsdl:part name="jsonParam" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="QueryMachineLabelingHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="WebServiceHcSoap">
+    <wsdl:operation name="QueryUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">用户信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryUserSoapIn" />
+      <wsdl:output message="tns:QueryUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">部门信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryDeptSoapIn" />
+      <wsdl:output message="tns:QueryDeptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">药品信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryPhysicSoapIn" />
+      <wsdl:output message="tns:QueryPhysicSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">厂家信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryProducerSoapIn" />
+      <wsdl:output message="tns:QueryProducerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">处方医嘱信息-主细</wsdl:documentation>
+      <wsdl:input message="tns:QueryPresSoapIn" />
+      <wsdl:output message="tns:QueryPresSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">贴标机和分拣机的回传信息</wsdl:documentation>
+      <wsdl:input message="tns:UpdateMachineStatusSoapIn" />
+      <wsdl:output message="tns:UpdateMachineStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">获取空包和营养液已贴标状态</wsdl:documentation>
+      <wsdl:input message="tns:QueryMachineLabelingSoapIn" />
+      <wsdl:output message="tns:QueryMachineLabelingSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="WebServiceHcHttpGet">
+    <wsdl:operation name="QueryUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">用户信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryUserHttpGetIn" />
+      <wsdl:output message="tns:QueryUserHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">部门信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryDeptHttpGetIn" />
+      <wsdl:output message="tns:QueryDeptHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">药品信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryPhysicHttpGetIn" />
+      <wsdl:output message="tns:QueryPhysicHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">厂家信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryProducerHttpGetIn" />
+      <wsdl:output message="tns:QueryProducerHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">处方医嘱信息-主细</wsdl:documentation>
+      <wsdl:input message="tns:QueryPresHttpGetIn" />
+      <wsdl:output message="tns:QueryPresHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">贴标机和分拣机的回传信息</wsdl:documentation>
+      <wsdl:input message="tns:UpdateMachineStatusHttpGetIn" />
+      <wsdl:output message="tns:UpdateMachineStatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">获取空包和营养液已贴标状态</wsdl:documentation>
+      <wsdl:input message="tns:QueryMachineLabelingHttpGetIn" />
+      <wsdl:output message="tns:QueryMachineLabelingHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="WebServiceHcHttpPost">
+    <wsdl:operation name="QueryUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">用户信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryUserHttpPostIn" />
+      <wsdl:output message="tns:QueryUserHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">部门信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryDeptHttpPostIn" />
+      <wsdl:output message="tns:QueryDeptHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">药品信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryPhysicHttpPostIn" />
+      <wsdl:output message="tns:QueryPhysicHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">厂家信息</wsdl:documentation>
+      <wsdl:input message="tns:QueryProducerHttpPostIn" />
+      <wsdl:output message="tns:QueryProducerHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">处方医嘱信息-主细</wsdl:documentation>
+      <wsdl:input message="tns:QueryPresHttpPostIn" />
+      <wsdl:output message="tns:QueryPresHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">贴标机和分拣机的回传信息</wsdl:documentation>
+      <wsdl:input message="tns:UpdateMachineStatusHttpPostIn" />
+      <wsdl:output message="tns:UpdateMachineStatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">获取空包和营养液已贴标状态</wsdl:documentation>
+      <wsdl:input message="tns:QueryMachineLabelingHttpPostIn" />
+      <wsdl:output message="tns:QueryMachineLabelingHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WebServiceHcSoap" type="tns:WebServiceHcSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="QueryUser">
+      <soap:operation soapAction="http://tempuri.org/QueryUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <soap:operation soapAction="http://tempuri.org/QueryDept" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <soap:operation soapAction="http://tempuri.org/QueryPhysic" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <soap:operation soapAction="http://tempuri.org/QueryProducer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <soap:operation soapAction="http://tempuri.org/QueryPres" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <soap:operation soapAction="http://tempuri.org/UpdateMachineStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <soap:operation soapAction="http://tempuri.org/QueryMachineLabeling" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceHcSoap12" type="tns:WebServiceHcSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="QueryUser">
+      <soap12:operation soapAction="http://tempuri.org/QueryUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <soap12:operation soapAction="http://tempuri.org/QueryDept" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <soap12:operation soapAction="http://tempuri.org/QueryPhysic" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <soap12:operation soapAction="http://tempuri.org/QueryProducer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <soap12:operation soapAction="http://tempuri.org/QueryPres" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <soap12:operation soapAction="http://tempuri.org/UpdateMachineStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <soap12:operation soapAction="http://tempuri.org/QueryMachineLabeling" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceHcHttpGet" type="tns:WebServiceHcHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="QueryUser">
+      <http:operation location="/QueryUser" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <http:operation location="/QueryDept" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <http:operation location="/QueryPhysic" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <http:operation location="/QueryProducer" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <http:operation location="/QueryPres" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <http:operation location="/UpdateMachineStatus" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <http:operation location="/QueryMachineLabeling" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceHcHttpPost" type="tns:WebServiceHcHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="QueryUser">
+      <http:operation location="/QueryUser" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryDept">
+      <http:operation location="/QueryDept" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPhysic">
+      <http:operation location="/QueryPhysic" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProducer">
+      <http:operation location="/QueryProducer" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPres">
+      <http:operation location="/QueryPres" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMachineStatus">
+      <http:operation location="/UpdateMachineStatus" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMachineLabeling">
+      <http:operation location="/QueryMachineLabeling" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebServiceHc">
+    <wsdl:port name="WebServiceHcSoap" binding="tns:WebServiceHcSoap">
+      <soap:address location="http://localhost:60455/WebServiceHc.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceHcSoap12" binding="tns:WebServiceHcSoap12">
+      <soap12:address location="http://localhost:60455/WebServiceHc.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceHcHttpGet" binding="tns:WebServiceHcHttpGet">
+      <http:address location="http://localhost:60455/WebServiceHc.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceHcHttpPost" binding="tns:WebServiceHcHttpPost">
+      <http:address location="http://localhost:60455/WebServiceHc.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

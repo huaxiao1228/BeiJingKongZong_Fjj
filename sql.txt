@@ -1,0 +1,2 @@
+ALTER TABLE sys_organization ADD MaxSortNum int DEFAULT 32;
+ALTER TABLE jp_prescription ADD  IsBackTb int  DEFAULT 0;

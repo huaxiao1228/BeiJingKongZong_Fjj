@@ -1,0 +1,15 @@
+﻿<Window x:Class="Hnbc.SSMain.Controls.LoadMsg"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          Icon="/Hnbc.SSMain;component/logo.ico" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="消息提示" Height="200" Width="420"  ResizeMode="NoResize"  Background="WhiteSmoke"  ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen" WindowState="Normal" >
+    <Grid  >
+        <!--<Grid.Background>
+                <ImageBrush ImageSource="/Hnbc.SSMain;component/Resources/Img/mainBackground.png" />
+            </Grid.Background>-->
+        <Grid>
+            <Label Content="正在初始化中，请稍候..."  FontWeight="Bold" FontSize="25" Margin="49,51,62,61"  Foreground="Black"  />
+        </Grid>
+    </Grid>
+</Window>

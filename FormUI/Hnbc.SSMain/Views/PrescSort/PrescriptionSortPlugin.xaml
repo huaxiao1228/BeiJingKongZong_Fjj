@@ -1,0 +1,166 @@
+﻿<UserControl
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" 
+      xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+    x:Class="Hnbc.SSMain.Views.PrescriptionSortPlugin"
+     xmlns:CVT="clr-namespace:Hnbc.SSMain.Common"
+       Width="auto"   Height="920"  Background="Gainsboro" Foreground="Black">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <CVT:PrescriptionMessageStarusConvert x:Key="prescriptionMessageStarusConvert"/>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="200"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="700"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid  Grid.Column="0" Grid.Row="0" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <ListBox  Name="listWrapPanelLeft"  Grid.Column="0"   Width="600" >
+                <ListBox.Template>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  >
+                            <WrapPanel Orientation="Horizontal"  x:Name="wrapPanelName" IsItemsHost="True" ScrollViewer.CanContentScroll="True"/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ListBox.Template>
+            </ListBox>
+            <ListBox  Name="listWrapPanelRight"  Grid.Column="1"   Width="600" >
+                <ListBox.Template>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  >
+                            <WrapPanel Orientation="Horizontal"  x:Name="wrapPanelName" IsItemsHost="True" ScrollViewer.CanContentScroll="True"/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ListBox.Template>
+            </ListBox>
+        </Grid>
+
+        <Grid Grid.Row="0" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="200"/>
+            </Grid.RowDefinitions>
+            <DataGrid x:Name="dgvPre"     Grid.Row="0" Grid.Column="0" 
+                                      SelectionMode="Single"  
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Visible" 
+                                      CanUserReorderColumns="True" IsReadOnly="True" HeadersVisibility="Column"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      Background="#c8e0f7"  >
+                <DataGrid.Columns>
+                    <!--<DataGridTextColumn Header="序列号"  Binding="{Binding CodeBagNo}" Width="100"/>-->
+                    <DataGridTextColumn Header="位置" Binding="{Binding Postion}"  Width="80" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="科室"  Binding="{Binding DepartmentName}" Width="200" IsReadOnly="True"/>
+                    <!--<DataGridTextColumn Header="篮号" Binding="{Binding BaskeNo}"  Width="50" IsReadOnly="True"/>-->
+                    <DataGridTextColumn Header="状态" Binding="{Binding Path=StatusMessage, Converter={StaticResource prescriptionMessageStarusConvert}}"  FontSize="20" Width="150" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="条码"  Binding="{Binding LabelBarCode}" Width="*" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <GroupBox Header="提示信息" Name="grpBoxExp1" Grid.Row="1"  Padding="0" >
+                <ListBox Name="labError1"   Foreground="Red"  FontSize="18" Background="#c8e0f7" ></ListBox>
+            </GroupBox>
+            <Grid Grid.Row="2">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="380"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition/>
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Grid.Row="1" >
+                        <Label Content="批次:" Foreground="Blue"  FontSize="30"  ></Label>
+                        <ComboBox  Width="237" Height="40" x:Name="cboBatchNo" Foreground="Blue" FontSize="25"  DisplayMemberPath="ScheduleName" SelectionChanged="cboBatchNo_SelectionChanged"  SelectedValuePath="ScheduleId"  BorderBrush="Black" BorderThickness="1"  />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Grid.Row="0" >
+                        <Label Content="时间:" Foreground="Blue"  FontSize="30"  ></Label>
+                        <xctk:DateTimePicker  Name="dtxctStartTime"  BorderBrush="Black" ValueChanged="dtxctStartTime_ValueChanged"  BorderThickness="1"  FontSize="15" Width="242" TimeFormat="LongTime" TimeFormatString="yyyy-MM-dd" Height="44"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.Row="2" >
+                        <Button Content="查   询" Name="btnSelectPre" BorderBrush="Black" FontSize="30" Margin="5" Width="247"   Foreground="Blue" Click="btnSelectPre_Click" ></Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid  Grid.Column="0"   >
+                        <Border   Width="100" Height="110" BorderThickness="4" BorderBrush="Green"  CornerRadius="100"   >
+                            <Label Content="0"  Name="lab_Tol"  FontSize="30" FontWeight="Bold" Foreground="Green" HorizontalContentAlignment="Center" VerticalAlignment="Center"></Label>
+                        </Border>
+                        <Label Content="医嘱总数"  FontSize="20" Foreground="Black" HorizontalContentAlignment="Center" VerticalAlignment="Bottom" ></Label>
+                    </Grid>
+
+                    <Grid  Grid.Column="1" >
+                        <Border   Width="100" Height="110" BorderThickness="4" BorderBrush="Blue"  CornerRadius="100"  >
+                            <Label Content="0"  Name="lab_Cur"  FontSize="30" Foreground="Blue" HorizontalContentAlignment="Center" VerticalAlignment="Center"></Label>
+                        </Border>
+                        <Label Content="已经分拣数"  FontSize="20" Foreground="Black" HorizontalContentAlignment="Center" VerticalAlignment="Bottom" ></Label>
+                    </Grid>
+
+                    <Grid  Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Button Content="获取单元" Name="btnGetUint" Grid.Row="0" Height="55" Width="130" FontSize="30" Foreground="Black"  BorderThickness="1" BorderBrush="Black"  Click="btnGetUint_Click" ></Button>
+                        <Button Content="开始" Name="btnStart" Grid.Row="1" Height="55" Width="130" FontSize="30" Foreground="Green"   BorderThickness="1" BorderBrush="Black"  Click="btnStart_Click" Margin="15,6,15,0" VerticalAlignment="Top" ></Button>
+                        <Button Content="停止" Name="btnStop" Grid.Row="2" Height="55" Width="130" FontSize="30" Foreground="Red"  BorderThickness="1" BorderBrush="Black"  Click="btnStop_Click" ></Button>
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+        <GroupBox Header="正常信息" Grid.Row="1" Grid.Column="0"  Padding="0" >
+            <ListBox Name="labMessage"  Foreground="LimeGreen" FontSize="18"   Background="Black"></ListBox>
+        </GroupBox>
+        <GroupBox Header="异常信息" Name="grpBoxExp" Grid.Row="1" Grid.Column="1" Padding="0" >
+            <ListBox Name="labError"   Foreground="Red"  FontSize="18" Background="Black"></ListBox>
+        </GroupBox>
+
+        <mah:Flyout Header="扫码【899999999】确认信息"  Name="FlyoutTip"     IsOpen="False" Background="Black" BorderBrush="Black"    ExternalCloseButton="Right"   Grid.Row="1" Grid.Column="1" Width="700"  Margin="3" Padding="0" Position="Right"   >
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock FontSize="24" Text=" 条码：899999999" Name="txtTipBar" Grid.Row="0"></TextBlock>
+                <TextBlock FontSize="24" Name="txtTipInfo"  Text=" 科室：内科；篮子号：22； 位置：8号" Grid.Row="1"></TextBlock>
+            </Grid>
+        </mah:Flyout>
+
+    </Grid>
+
+
+
+</UserControl>

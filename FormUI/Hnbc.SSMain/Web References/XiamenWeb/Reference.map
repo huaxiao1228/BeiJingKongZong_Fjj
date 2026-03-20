@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="file:///F:/HCC/HCC/7-New分拣机/SS1000兼容下位机版本1220(深圳儿童医院)/SS1000兼容下位机版本1220(深圳儿童医院)/FormUI/WebServiceHc.wsdl" filename="WebServiceHc.wsdl" />
+  </Results>
+</DiscoveryClientResultsFile>

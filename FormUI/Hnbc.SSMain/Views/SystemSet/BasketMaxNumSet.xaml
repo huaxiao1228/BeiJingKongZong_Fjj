@@ -1,0 +1,17 @@
+﻿<Window x:Class="Hnbc.SSMain.Views.BasketMaxNumSet"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:strtool="clr-namespace:Hnbc.Tools.SrtImgResoures;assembly=Hnbc.Tools.SrtImgResoures"
+        Title="BasketMaxNumSet"  Height="300"  Width="600" 
+        ResizeMode="NoResize"  Background="White" 
+        WindowStartupLocation="CenterScreen" WindowState="Normal" WindowStyle="None" >
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/Hnbc.SSMain;component/Resources/Img/menu.png"  />
+        </Grid.Background>
+        <TextBlock Text="篮子预警值:" Grid.Row="0" Foreground="White" Grid.Column="0" VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" Margin="125,93,63,157" />
+        <strtool:UpDownNumeric  Grid.Row="0"  HorizontalAlignment="Left" Height="40"  Width="150"  x:Name="txtMaxDepNum" Margin="320,92,0,168" RenderTransformOrigin="0.5,1.525" />
+        <Button  Foreground="White"   Width="150" Height="60" HorizontalAlignment="Left" FontSize="30"   Content="保 存"   x:Name="btnSaveConfig" Click="btnSaveConfig_Click" Margin="320,198,0,42"/>
+        <Button  Foreground="White" Background="#ADADAD"  Width="150" Height="60" HorizontalAlignment="Left" FontSize="30"   Content="取 消"    Margin="125,198,0,42" Click="Button_Click"/>
+    </Grid>
+</Window>

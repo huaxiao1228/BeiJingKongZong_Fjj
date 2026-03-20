@@ -1,0 +1,439 @@
+﻿<UserControl x:Class="Hnbc.SSMain.Views.SystemSetPlugin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cvt="clr-namespace:Hnbc.SSMain.Common"
+        xmlns:strtool="clr-namespace:Hnbc.Tools.SrtImgResoures;assembly=Hnbc.Tools.SrtImgResoures"
+        Height="768" Width="1920">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <cvt:ConverterBaskNoString x:Key="converterBaskNoString"/>
+
+
+
+            <Style TargetType="{x:Type TabItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TabItem}">
+                            <Grid>
+                                <Border Name="Border" Background="LightBlue" BorderBrush="White" BorderThickness="1,1,1,1" CornerRadius="1,1,1,1">
+                                    <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Center" ContentSource="Header" Margin="12,2,12,2"/>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#FF3F9CEB" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="False">
+                                    <Setter TargetName="Border" Property="Background" Value="Transparent" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid >
+        <TabControl  Name="TabContrlMian" Padding="0">
+            <TabItem    Height="40"   HorizontalAlignment="Right" Width="200"   VerticalAlignment="Center"  x:Name="TabItemIny" Margin="1">
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid >
+                            <Border   BorderThickness="1"  CornerRadius="5,5,5,5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Offset="0" Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/Ordinary.png"  Width="40" Height="40"></Image>
+                                    <Label Content="科室设置"   FontSize="25" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                            <!--<StackPanel  Orientation="Horizontal">
+                                <Label Content="000" Name="labExpBox"></Label>-->
+
+                            <!--</StackPanel>-->
+
+                        </Grid>
+                    </ControlTemplate>
+                </TabItem.Template>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="98*"/>
+                        <ColumnDefinition Width="204*"/>
+                        <ColumnDefinition Width="34*"/>
+                        <ColumnDefinition Width="32*"/>
+                        <ColumnDefinition Width="22*"/>
+                        <ColumnDefinition Width="225*"/>
+                        <ColumnDefinition Width="1303*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel  Orientation="Horizontal" Grid.Row="0" Grid.ColumnSpan="7" >
+                        <TextBlock Text="科室名:"  Foreground="White" FontSize="25" Height="45" Margin="0 8 0 0"/>
+                        <TextBox x:Name="txtOrgName" FontSize="25"  Height="45"  Width="150"/>
+                        <Button x:Name="btnSearch"     Width="160"  Height="45"  FontSize="25" Margin="2" Content="查  询"  Click="btnQuery_Click"/>
+
+                    </StackPanel>
+                    <!--ScrollViewer.HorizontalScrollBarVisibility="Visible"-->
+                    <DataGrid Grid.Row="1" Name="dtGridBasketSysOrganization"  Background="#c8e0f7" 
+                          SelectionMode="Single" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible"                                       
+                          CanUserReorderColumns="True" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1" Grid.ColumnSpan="7"  >
+                        <DataGrid.Columns  >
+
+                            <DataGridTemplateColumn Header="操作" Width="120" >
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate >
+                                        <Button x:Name="btnSetBasket" Click="btnSetBasket_Click" HorizontalAlignment="Center"  BorderBrush="Red"  Background="#FF3F9CEB" Content="绑定/解绑" FontSize="18"  Width="100"    />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="科室编号" Binding="{Binding OrganizationID}" Width="200" IsReadOnly="True" />
+                            <DataGridTextColumn Header="科室名称" Binding="{Binding OrganizationName}" Width="300" IsReadOnly="True" />
+                            <DataGridTextColumn Header="科室简称" Binding="{Binding OrgNameAbbreviation}" Width="400" IsReadOnly="True" />
+                            <DataGridTextColumn Header="篮子编号" Binding="{Binding Path=OrganizationID, Converter={StaticResource converterBaskNoString}}" Width="*" Foreground="Green"  IsReadOnly="True"/>
+                            <DataGridTemplateColumn Header="篮子预警值" Width="200"  >
+                                <DataGridTemplateColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnAllPrint"  Content="篮子预警值" CommandParameter="{Binding ElementName=dgvGrid}"  Tag="All" Click="Button_Click" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Top"  Margin="0" Width="200" BorderBrush="{x:Null}" BorderThickness="0"  Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"></Button>
+
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.HeaderTemplate>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding MaxSortNum}"  Tag="single" Click="Button_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" BorderBrush="{x:Null}" FontSize="18" Foreground="Blue" BorderThickness="0"  Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"></Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!--<DataGridTemplateColumn Header="篮子预警值" CanUserSort="False"    Width="200"  IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding MaxSortNum}"  Tag="TotalQty" Click="Button_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" BorderBrush="{x:Null}" FontSize="18" Foreground="Blue" BorderThickness="0"  Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"></Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>-->
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+
+            <TabItem  Height="40" HorizontalAlignment="Right" Width="250"   VerticalAlignment="Center" Name="TabItemStatistics" Margin="0" >
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Offset="0" Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/statistics.png" Width="40" Height="40"></Image>
+                                    <Label Content="药袋参数设置"   FontSize="25" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </TabItem.Template>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition Width="700"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Column="0" Header="设备参数"  Padding="0" Margin="0 0 1 0">
+                        <Grid  Background="White" Margin="0">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="250"></RowDefinition>
+                                <RowDefinition Height="*"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0" Margin="10,0,-10,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition ></RowDefinition>
+                                    <RowDefinition ></RowDefinition>
+                                    <RowDefinition ></RowDefinition>
+                                    <!--<RowDefinition ></RowDefinition>-->
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                    <ColumnDefinition Width="308*"></ColumnDefinition>
+                                    <ColumnDefinition Width="150"></ColumnDefinition>
+                                    <ColumnDefinition Width="407*"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+
+                                <!--<TextBlock Text="药篮最大数:" Grid.Row="0" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                                <strtool:UpDownNumeric  Grid.Row="0" Grid.Column="1"  HorizontalAlignment="Left" Height="40"   Width="150" Value="32" x:Name="txtMaxDepNum" />-->
+
+                                <TextBlock Text="异常篮号:" Grid.Row="0" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox Foreground="Red" Height="38"  IsReadOnly="True" FontSize="28"  Width="77"   x:Name="txtExpBoxNo" />
+                                    <Button Content="&gt;&gt;" Height="40" Width="40" x:Name="btnExpBoxNo" Click="btnExpBoxNo_Click"/>
+                                </StackPanel>
+
+                                <TextBlock Text="权重方式:" Foreground="Black"  Grid.Column="0" VerticalAlignment="Top" Grid.Row="1"  FontSize="30" FontWeight="Bold" Height="50" Grid.ColumnSpan="2" Margin="2,14,401,0" />
+                                <CheckBox Name="txtIsAdaptiveScheduling" Content="是：体积，非：数量" Grid.Column="1" Foreground="Black"  IsChecked="True" VerticalAlignment="Top"   FontSize="20" FontWeight="Bold" Height="40" Margin="3,12,137,0" Grid.Row="1" />
+
+                                <TextBlock Text="篮子体积:" Foreground="Black"  Grid.Column="2" VerticalAlignment="Top" Grid.Row="1"  FontSize="30" FontWeight="Bold" Height="50" Grid.ColumnSpan="2" Margin="3,24,405,0" />
+
+                                <TextBlock Text="长:" Foreground="Black"  Grid.Column="2" VerticalAlignment="Top" Grid.Row="1"  FontSize="24" FontWeight="Bold" Height="37" Margin="150,27,432,0" Grid.ColumnSpan="2" />
+                                <TextBox Foreground="Red" Height="38"   Grid.Column="3" Grid.Row="1"  FontSize="24"   x:Name="txtA" Margin="36,26,418,20" RenderTransformOrigin="-0.031,0.439" />
+
+                                <TextBlock Text="宽:" Foreground="Black"  Grid.Column="3" VerticalAlignment="Top" Grid.Row="1"  FontSize="24" FontWeight="Bold" Height="37" Margin="118,27,370,0" RenderTransformOrigin="-0.15,0.586" />
+                                <TextBox Foreground="Red" Height="38"   Grid.Column="3" Grid.Row="1"  FontSize="24"   x:Name="txtB" Margin="153,26,303,20" RenderTransformOrigin="-0.031,0.439" />
+                                <TextBlock Text="高:" Foreground="Black"  Grid.Column="3" VerticalAlignment="Top" Grid.Row="1"  FontSize="24" FontWeight="Bold" Height="37" Margin="234,27,255,0" RenderTransformOrigin="-0.15,0.586" />
+                                <TextBox Foreground="Red" Height="38"   Grid.Column="3" Grid.Row="1"  FontSize="24"   x:Name="txtH" Margin="269,26,187,20" RenderTransformOrigin="-0.031,0.439" />
+                                <TextBlock Text="阈值:" Foreground="Black"  Grid.Column="3" VerticalAlignment="Top" Grid.Row="1"  FontSize="24" FontWeight="Bold" Height="37" Margin="351,27,121,0" RenderTransformOrigin="-0.15,0.586" />
+                                <TextBox Foreground="Red" Height="38"   Grid.Column="3" Grid.Row="1"  FontSize="24"   x:Name="txtX" Margin="410,27,46,19" RenderTransformOrigin="-0.031,0.439" />
+
+
+                                <TextBlock Text="自动登录:" Grid.Row="0" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                                <CheckBox  Grid.Row="0" Name="txtIsAutoLogin" Grid.Column="3" Foreground="Black"  IsChecked="True" VerticalAlignment="Center"   FontSize="20" FontWeight="Bold" Height="40" Margin="0,38,0,47" />
+
+                                <!--<TextBlock Text="是否复核(回传):" Grid.Row="1" Foreground="Black"  Grid.Column="0" VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" Margin="10,10,398,3" Grid.ColumnSpan="2" />
+                                <CheckBox  Grid.Row="1" Name="txtIsReturn" Grid.Column="1" Foreground="Black"  IsChecked="True" VerticalAlignment="Center"   FontSize="20" FontWeight="Bold" Height="40" Grid.ColumnSpan="2" Margin="10,6,140,17" />
+                                <TextBlock Text="人脸识别:" Grid.Row="2" Foreground="Black"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" Margin="62,10,38,2" />
+                                <CheckBox  Grid.Row="2" Name="txtIsCaptureLogin" Grid.Column="1" Foreground="Black"  IsChecked="True" VerticalAlignment="Center"   FontSize="20" FontWeight="Bold" Height="40" Grid.ColumnSpan="2" Margin="10,2,141,20" />-->
+
+                                <Button  Grid.Row="2" Grid.Column="1"  Foreground="Blue"  Width="144" HorizontalAlignment="Left" FontSize="30"   Content="保 存"   x:Name="btnSaveConfig" Click="btnSaveConfig_Click" Grid.ColumnSpan="2" Margin="399,14,0,14"/>
+
+                            </Grid>
+                            <Grid Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="100"></RowDefinition>
+                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition Height="100"></RowDefinition>
+                                </Grid.RowDefinitions>
+                                <TextBox />
+                                <ListBox></ListBox>
+                                <TextBox Text="温馨提示: &#x000A;   根据传送带上的输液袋被槽位传感器 扫描与下一次扫描的距离检测， 精准计算标量值。  点击'设备初始化'后，传送开始转动，&#x000A; 需要放置一袋输液袋（无二维码朝上）,传输带会自动检测三周（圈），设备会自动停止，即初始化完成。" FontFamily="姚体" FontSize="25" Background="White" Foreground="BlueViolet" ></TextBox>
+                                <GroupBox Header="标定消息" Grid.Row="1"    Padding="0" >
+                                    <ListBox Name="labMessage"  Foreground="LimeGreen" FontSize="18"   Background="Black"></ListBox>
+                                </GroupBox>
+                                <Button  Grid.Row="2"   Content="设备初始化"   Foreground="Blue"  Width="200" Height="60" HorizontalAlignment="Right" FontSize="30"   x:Name="btnCalibration" Click="btnCalibration_Click" Margin="0 0 10 0">
+                                </Button>
+                            </Grid>
+
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="药袋参数" Padding="0"  Margin="1 0 0 0 ">
+                        <Grid  Background="White">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="80" ></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="*"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+
+
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="50"></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="50"></ColumnDefinition>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="500ML长:" Grid.Row="0" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Height="40" Name="txtSizeLength500"   Width="150" Value="32" Margin="0,20" />
+                            <TextBlock Text="宽" Grid.Row="0" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="0" Grid.Column="3" HorizontalAlignment="Left" Height="40" Name="txtSizeWidth500"   Width="140" Value="32" Margin="0,20" />
+                            <TextBlock Text="高" Grid.Row="0" Foreground="Black" Grid.Column="4"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="0" Grid.Column="5" HorizontalAlignment="Left" Height="40" Name="txtSizeHeight500"   Width="140" Value="32" Margin="0,20" />
+
+                            <TextBlock Text="250ML长:" Grid.Row="1" Foreground="Black" Grid.Column="0"     VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Height="40"   Name="txtSizeLength250"  Width="200" Value="32" />
+                            <TextBlock Text="宽" Grid.Row="1" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="1" Grid.Column="3" HorizontalAlignment="Left" Height="40" Name="txtSizeWidth250"   Width="140" Value="32" Margin="0,20" />
+                            <TextBlock Text="高" Grid.Row="1" Foreground="Black" Grid.Column="4"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="1" Grid.Column="5" HorizontalAlignment="Left" Height="40" Name="txtSizeHeight250"   Width="140" Value="32" Margin="0,20" />
+
+
+                            <TextBlock Text="100ML长:" Grid.Row="2" Foreground="Black" Grid.Column="0"     VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Height="40"   Name="txtSizeLength100"  Width="200" Value="32" />
+                            <TextBlock Text="宽" Grid.Row="2" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="2" Grid.Column="3" HorizontalAlignment="Left" Height="40" Name="txtSizeWidth100"   Width="140" Value="32" Margin="0,20" />
+                            <TextBlock Text="高" Grid.Row="2" Foreground="Black" Grid.Column="4"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="2" Grid.Column="5" HorizontalAlignment="Left" Height="40" Name="txtSizeHeight100"   Width="140" Value="32" Margin="0,20" />
+
+
+                            <TextBlock Text="  50ML长:" Grid.Row="3" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Height="40"  Name="txtSizeLength50"   Width="200" Value="32" />
+                            <TextBlock Text="宽" Grid.Row="3" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="3" Grid.Column="3" HorizontalAlignment="Left" Height="40" Name="txtSizeWidth50"   Width="140" Value="32" Margin="0,20" />
+                            <TextBlock Text="高" Grid.Row="3" Foreground="Black" Grid.Column="4"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="3" Grid.Column="5" HorizontalAlignment="Left" Height="40" Name="txtSizeHeight50"   Width="140" Value="32" Margin="0,20" />
+
+
+
+                            <TextBlock Text="150ML长:" Grid.Row="4" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Height="40"  Name="txtSizeLength150"   Width="200" Value="32" />
+                            <TextBlock Text="宽" Grid.Row="4" Foreground="Black" Grid.Column="2"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="4" Grid.Column="3" HorizontalAlignment="Left" Height="40" Name="txtSizeWidth150"   Width="140" Value="32" Margin="0,20" />
+                            <TextBlock Text="高" Grid.Row="4" Foreground="Black" Grid.Column="4"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="4" Grid.Column="5" HorizontalAlignment="Left" Height="40" Name="txtSizeHeight150"   Width="140" Value="32" Margin="0,20" />
+
+
+                            <Button  Grid.Row="6" Grid.Column="6"  Foreground="Blue"  Width="120" Height="60" HorizontalAlignment="Left" FontSize="30"   Content="保 存" Name="btnSaveSize" Click="btnSaveSize_Click"  />
+
+
+
+
+
+
+                        </Grid>
+
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem    Height="40" HorizontalAlignment="Right" Width="300"   VerticalAlignment="Center" Name="TabItemCom" Margin="0" >
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Offset="0" Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.SSMain;component/Resources/crystal/machineset.png" Width="40" Height="40"></Image>
+                                    <Label Content="下位机参数设置"   FontSize="25" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </TabItem.Template>
+
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition ></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Column="0" Header="药袋对应下位机参数" Padding="0" Margin="1 0 0 0 ">
+                        <Grid  Background="White">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="80" ></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                                <RowDefinition Height="*"></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+
+
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="250"></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="50"></ColumnDefinition>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="500ML（毫米）:" Grid.Row="0" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Height="40" MinNumeric="1" Name="txtSizeParameter500"   Width="150" Value="32" Margin="0,20" />
+
+
+                            <TextBlock Text="250ML（毫米）:" Grid.Row="1" Foreground="Black" Grid.Column="0"     VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Height="40" MinNumeric="1"  Name="txtSizeParameter250"  Width="200" Value="32" />
+
+
+                            <TextBlock Text="100ML（毫米）:" Grid.Row="2" Foreground="Black" Grid.Column="0"     VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Height="40" MinNumeric="1"   Name="txtSizeParameter100"  Width="200" Value="32" />
+
+
+                            <TextBlock Text="  50ML（毫米）:" Grid.Row="3" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Height="40" MinNumeric="1"  Name="txtSizeParameter50"   Width="200" Value="32" />
+
+
+                            <TextBlock Text="150ML（毫米）:" Grid.Row="4" Foreground="Black" Grid.Column="0"    VerticalAlignment="Center"  FontSize="30" FontWeight="Bold" Height="50" />
+                            <strtool:UpDownNumeric  Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Height="40" MinNumeric="1"  Name="txtSizeParameter150"   Width="200" Value="32" />
+
+
+                            <Button  Grid.Row="6" Grid.Column="1"  Foreground="Blue"  Width="100" Height="60" HorizontalAlignment="Left" FontSize="30"   Content="保 存" Name="btnSaveParameter" Click="btnSaveParameter_Click" />
+                        </Grid>
+
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="槽位设置" Padding="0" Margin="1 0 0 0 ">
+                        <Grid Background="White">
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition Height="80"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <DataGrid x:Name="dgvDrawer" Grid.Row="0" 
+			                HorizontalAlignment="Stretch" 
+			                VerticalAlignment="Stretch"                          
+                            RowHeaderWidth="50"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+			                SelectionMode="Extended" 
+			                ScrollViewer.VerticalScrollBarVisibility="Auto" 
+			                ScrollViewer.HorizontalScrollBarVisibility="Hidden"                                       
+			                CanUserReorderColumns="True" CanUserAddRows="False"
+			                AutoGenerateColumns="False" 
+			                HorizontalGridLinesBrush="#FF2494C7"
+			                VerticalGridLinesBrush="#FF1898D1"  >
+                                <DataGrid.Columns >
+                                    <DataGridTemplateColumn  Header="屏蔽" Width="130"  >
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate >
+                                                <CheckBox IsChecked="{Binding IsShield}"  HorizontalContentAlignment="Right"  Click="CheckBox_Click"   CommandParameter="{Binding}"  Margin="10,0" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="位置" Binding="{Binding Positon}" TextOptions.TextRenderingMode="Auto" Width="*" FontSize="18"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Button  Grid.Row="1"   Foreground="Blue"  Width="120" Height="60" HorizontalAlignment="Left" FontSize="30"   Content="获取" Name="btnGetPonstion" Click="btnGetPonstion_Click"   />
+                            <Button  Grid.Row="1"   Foreground="Blue"  Width="120" Height="60" HorizontalAlignment="Right" FontSize="30"   Content="屏蔽" Name="btnSavePonstion" Click="btnSavePonstion_Click"   />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="" Grid.Column="2" Padding="0" Margin="1">
+                        <Grid  Background="White">
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+
+
+
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+
+</UserControl>

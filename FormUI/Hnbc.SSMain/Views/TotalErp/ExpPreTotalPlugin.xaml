@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="Hnbc.SSMain.Views.ExpPreTotalPlugin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" 
+             mc:Ignorable="d" 
+             xmlns:CVT="clr-namespace:Hnbc.SSMain.Common"
+              Height="768" Background="Transparent" Width="1920">
+    <!--样式资源文件-->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/WrapScrollViewerStyle.xaml" />
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Grid.Row="0">
+            <Label Content="时间:" Foreground="White"  FontSize="30"  ></Label>
+            <xctk:DateTimePicker Name="dtxctStartTime" BorderBrush="Black" BorderThickness="1"  Foreground="White" FontSize="20" Width="250" TimeFormat="LongTime" TimeFormatString="yyyy-MM-dd" Height="44"/>
+            <Label Content="批次:" Foreground="White"  FontSize="30"  ></Label>
+            <ComboBox   Width="237" Height="40" x:Name="cboBatchNo"  Foreground="Blue" FontSize="25"  DisplayMemberPath="ScheduleName"  SelectedValuePath="ScheduleId"  BorderBrush="Black" BorderThickness="1"  />
+            <Button Content="查询" Name="btnSelect" Width="134" Margin="5" Foreground="White" Click="btnSelect_Click" ></Button>
+
+        </StackPanel>
+
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Grid.Row="0" >
+
+
+        </StackPanel>
+        <DataGrid Name="dgvGrid"       Grid.Row="1"
+                          HorizontalAlignment="Stretch" 
+                          VerticalAlignment="Stretch"                          
+                           IsReadOnly="True"  HeadersVisibility="Column"
+                          SelectionMode="Single" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"                                       
+                          CanUserReorderColumns="True" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          CanUserSortColumns="False"
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1" 
+                            Background="#c8e0f7"  
+                  
+                  >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="科室名称" CanUserSort="False" Binding="{Binding OrganizationName}" Width="*" IsReadOnly="True" />
+                <DataGridTextColumn Header="科室简称" CanUserSort="False" Binding="{Binding OrgName}" Width="*" IsReadOnly="True" />
+                <DataGridTextColumn Header="批次"   CanUserSort="False" Binding="{Binding ScheduleName}"    Width="300"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="需分拣数(0)" CanUserSort="False"  Foreground="Blue"  Binding="{Binding TotalQty}"   Width="200"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="已分拣数(0)" CanUserSort="False" Binding="{Binding CurrentTotalQty}"  Foreground="Green"  Width="200"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="未分拣数(0)" CanUserSort="False" Binding="{Binding NotSortTotalQty}"   Foreground="Red"  Width="200" IsReadOnly="True"/>
+
+            
+
+            <DataGridTemplateColumn Header="打印" Width="110"  >
+                    <DataGridTemplateColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="btnAllPrint"  CommandParameter="{Binding ElementName=dgvGrid}"   Content="全打印" FontSize="18" Background="CornflowerBlue" Margin="0" Width="90" Focusable="False" Click="btnAllPrint_Click"  />
+
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.HeaderTemplate>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate >
+                            <Button x:Name="btnPrint"  HorizontalAlignment="Center" Click="btnPrint_Click"  BorderBrush="Red"  Background="#FF3F9CEB" Content="打印" FontSize="18"  Width="100"    />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+
+
+
+        </DataGrid>
+    </Grid>
+</UserControl>
